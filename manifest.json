@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-syntax-aliases",
+  "name": "Markdown Syntax Aliases",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "在中文输入法下按 Markdown 语境转换引用、列表、链接、双链、代码与公式符号。",
+  "author": "Syntax Aliases contributors",
+  "isDesktopOnly": false
+}
