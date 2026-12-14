@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build": "node build.js",
-    "test": "node build.js && node --test test.cjs"
+    "test": "node build.js && node --test test.cjs dev.test.cjs",
+    "dev": "node dev.js"
   },
   "devDependencies": {
     "@codemirror/commands": "^6.11.2",
