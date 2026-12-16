@@ -10,7 +10,7 @@ test('开发监听、错误恢复及目录软链接',{timeout:12000},async t=>{
   const root=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'obsidian-dev-'));
   const vault=path.join(root,'test-vault'), plugins=path.join(vault,'.obsidian','plugins');
   fs.mkdirSync(plugins,{recursive:true});
-  for(const file of ['rules.js','plugin.js','manifest.json','build.js','dev.js'])
+  for(const file of ['rules.js','plugin.js','styles.css','manifest.json','build.js','dev.js'])
     fs.copyFileSync(path.join(__dirname,file),path.join(root,file));
   const worker=spawn(process.execPath,['dev.js'],{cwd:root,stdio:['ignore','pipe','pipe']});
   t.after(async()=>{
@@ -43,9 +43,11 @@ test('开发监听、错误恢复及目录软链接',{timeout:12000},async t=>{
   }
   setup(vault);
   assert.equal(fs.realpathSync(link),fs.realpathSync(dist));
-  assert.deepEqual(fs.readdirSync(link).sort(),['.hotreload','main.js','manifest.json']);
+  assert.deepEqual(fs.readdirSync(link).sort(),['.hotreload','main.js','manifest.json','styles.css']);
   fs.writeFileSync(path.join(link,'data.json'),'{"delay":55}');
   setup(vault);
+  fs.appendFileSync(path.join(root,'styles.css'),'\n/* css test */');
+  await waitFor(()=>fs.readFileSync(path.join(link,'styles.css'),'utf8').includes('css test'));
   const read=()=>fs.readFileSync(path.join(link,'main.js'),'utf8');
   const original=read();
   const src=path.join(root,'rules.js');

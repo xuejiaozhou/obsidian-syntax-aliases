@@ -70,15 +70,15 @@ function enable(vault,config) {
 }
 function watch() {
   let timer;
-  // Only three files. Polling also survives editor save-by-rename and unavailable FSEvents.
-  for (const name of [...sources,'manifest.json']) fs.watchFile(path.join(__dirname,name),{interval:200},()=>{
+  // Polling also survives editor save-by-rename and unavailable FSEvents.
+  for (const name of [...sources,'manifest.json','styles.css']) fs.watchFile(path.join(__dirname,name),{interval:200},()=>{
     clearTimeout(timer);
     timer=setTimeout(()=>{
-      try { if(build(dist)) console.log(new Date().toLocaleTimeString(),'已更新 main.js'); }
+      try { if(build(dist)) console.log(new Date().toLocaleTimeString(),'已更新插件构建'); }
       catch(e) { console.error('构建未生效，保留上一版。',e.message); }
     },120);
   });
-  console.log('正在监听 rules.js、plugin.js、manifest.json。按 Ctrl+C 停止。');
+  console.log('正在监听 rules.js、plugin.js、styles.css、manifest.json。按 Ctrl+C 停止。');
 }
 if(require.main===module) {
   try {

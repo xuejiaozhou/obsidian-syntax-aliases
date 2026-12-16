@@ -25,8 +25,9 @@ function build(outDir) {
   if (!outDir) return changed;
   fs.mkdirSync(outDir,{recursive:true});
   writeChanged(path.join(outDir,'manifest.json'),manifest);
+  const stylesChanged = writeChanged(path.join(outDir,'styles.css'),read('styles.css'));
   writeChanged(path.join(outDir,'.hotreload'),'');
-  return writeChanged(path.join(outDir,'main.js'),code);
+  return writeChanged(path.join(outDir,'main.js'),code) || stylesChanged;
 }
 if (require.main === module) build();
 module.exports = {build, sources};

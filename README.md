@@ -5,7 +5,7 @@
 ## 安装
 
 1. 解压后，把整个 obsidian-syntax-aliases 文件夹放进笔记库的 .obsidian/plugins/ 目录。在 macOS 访达按 Cmd + Shift + . 可显示隐藏目录。
-2. 确认文件层级为 .obsidian/plugins/obsidian-syntax-aliases/manifest.json，旁边有 main.js。无需安装 Node.js。
+2. 确认文件层级为 .obsidian/plugins/obsidian-syntax-aliases/manifest.json，旁边有 main.js 和 styles.css。无需安装 Node.js。
 3. 重新加载 Obsidian，进入「设置 → 第三方插件」启用 Markdown Syntax Aliases。首次使用请在空白笔记手打下表中的示例，粘贴不会触发。
 4. 如果已开启 Easy Typing，先暂时停用它测试。需要同时使用时，仅让一个插件负责行首引用、反引号、公式和括号配对等重叠规则。可在本插件中清空某行别名。两个插件的执行顺序与输入法有关，尚未做联合实机验证。
 
@@ -30,7 +30,7 @@
 
 ## 设置与撤销
 
-- 设置页可调整延迟（默认 100 毫秒），开关双链或公式，修改每个符号对应的别名。多个单字符用逗号分隔，重复时靠前的规则优先。恢复默认符号会覆盖自定义映射。
+- 设置页可调整延迟（默认 100 毫秒），开关双链或公式，修改每个符号对应的别名。在符号表内滚动查看全部规则，左列可编辑，右列显示替换结果。多个单字符用逗号分隔，重复时靠前的规则优先。恢复默认符号会覆盖自定义映射。
 - Cmd/Ctrl + Z 可撤销刚发生的转换。继续输入后，可在命令面板运行「撤销上次符号转换」，只恢复当前编辑器最近一次仍未被改写的转换。可自行绑定快捷键。
 - 临时停用可运行「切换语法别名」。关闭插件不会回滚已保存的笔记。
 
@@ -40,13 +40,13 @@
 
 ## 开发
 
-Node.js 22.13+ 或 24+。npm ci 后执行 npm test。node build.js 将 rules.js 和 plugin.js 合并为 main.js。测试使用真实 CodeMirror 6、jsdom 和模拟 Obsidian 插件接口。运行时由 Obsidian 提供依赖。发布时只需 main.js 和 manifest.json。
+Node.js 22.13+ 或 24+。npm ci 后执行 npm test。node build.js 将 rules.js 和 plugin.js 合并为 main.js。测试使用真实 CodeMirror 6、jsdom 和模拟 Obsidian 插件接口。运行时由 Obsidian 提供依赖。发布时需要 main.js、styles.css 和 manifest.json。
 
 ### macOS 开发测试
 
 先打开 second-brain 笔记库，在访达中双击「开发测试.command」。脚本使用本机 Node.js，首次运行在 ~/second-brain/.obsidian/plugins 中创建插件目录软链接并安装 [Hot Reload 0.3.1](https://github.com/pjeby/hot-reload/releases/tag/0.3.1)。使用已校验的本地缓存，缺失时从 GitHub 下载并核对 SHA-256。不会替换已有的同名安装。脚本通过 Obsidian CLI 尝试启用这两个插件。若提示未启用，重新加载应用，在第三方插件中开启 Markdown Syntax Aliases 和 Hot Reload。
 
-- 保持终端窗口开启。修改 rules.js 或 plugin.js 后，保存会自动生成 main.js，Hot Reload 负责重载。语法错误会保留上一次构建。修改 manifest.json 后建议重载应用。
+- 保持终端窗口开启。修改 rules.js 或 plugin.js 后，保存会自动生成 main.js，styles.css 的改动也会同步到开发目录，Hot Reload 负责重载。语法错误会保留上一次构建。修改 manifest.json 后建议重载应用。
 - 通过 Ctrl+C 停止监听，软链接和插件会保留。下次双击脚本或在仓库运行 npm run dev。单独运行 npm run dev 只负责构建和监听，不修改任何笔记库配置。
 - 软链接指向 .dev/obsidian-syntax-aliases/，只包含运行文件、热重载标记与本地设置。不要直接编辑 main.js。不要清理 .dev/ 中的 data.json，清理被忽略文件前先备份设置。
 - 其他库可执行 node dev.js --vault "/实际的笔记库路径"。退出开发模式时先在 Obsidian 中停用插件，确认插件目录是软链接后只移除此链接。保留或单独停用 Hot Reload。

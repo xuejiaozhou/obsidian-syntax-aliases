@@ -1,0 +1,63 @@
+.syntax-aliases-scroll {
+  box-sizing: border-box;
+  height: min(320px, 45vh);
+  min-width: 0;
+  overflow-y: auto;
+  scroll-padding-top: 42px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+}
+
+.syntax-aliases-scroll table {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.syntax-aliases-scroll :is(th, td) {
+  padding: 6px 12px;
+  vertical-align: middle;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.syntax-aliases-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 9px;
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+}
+
+.syntax-aliases-scroll tr > :last-child {
+  width: 30%;
+  text-align: center;
+}
+
+.syntax-aliases-scroll tbody th {
+  font-family: var(--font-monospace);
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.syntax-aliases-scroll tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.syntax-aliases-scroll tbody tr:focus-within {
+  background: var(--background-modifier-hover);
+}
+
+.syntax-aliases-scroll input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-monospace);
+}

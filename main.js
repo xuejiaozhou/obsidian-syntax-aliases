@@ -244,11 +244,44 @@ class AliasSettings extends PluginSettingTab {
     }
     new Setting(el).setName('替换延迟（毫秒）').setDesc('输入下一个字符时提前处理上一个符号。')
       .addSlider(s=>s.setLimits(0,500,10).setValue(cfg.delay).setDynamicTooltip().onChange(v=>{cfg.delay=v;return plugin.save();}));
-    new Setting(el).setName('符号别名').setDesc('用逗号分隔单个字符。清空可停用。重复别名按从上到下优先。')
-      .addButton(b=>b.setButtonText('恢复默认符号').onClick(async()=>{cfg.aliases={...defaults};await plugin.save();this.display();}));
-    for(const key of Object.keys(defaults)) {
-      new Setting(el).setName(key).addText(t=>t.setValue(cfg.aliases[key]).onChange(v=>{cfg.aliases[key]=v;return plugin.save();}));
+    new Setting(el).setName('符号别名').setDesc('滚动查看全部规则。多个别名用逗号分隔，留空停用。重复时以靠前的规则为准。')
+      .addButton(b=>b.setButtonText('恢复默认符号').onClick(async()=>{
+        cfg.aliases={...defaults};
+        for (const [key,input] of inputs) input.value=cfg.aliases[key];
+        await plugin.save();
+      }));
+    const inputs=new Map();
+    const scroll=el.ownerDocument.createElement('div');
+    scroll.className='syntax-aliases-scroll';
+    scroll.tabIndex=0;
+    scroll.setAttribute('role','region');
+    scroll.setAttribute('aria-label','符号别名');
+    const table=scroll.appendChild(el.ownerDocument.createElement('table'));
+    const header=table.createTHead().insertRow();
+    for (const title of ['输入符号（可编辑）','替换为']) {
+      const th=header.appendChild(el.ownerDocument.createElement('th'));
+      th.scope='col';
+      th.textContent=title;
     }
+    const body=table.createTBody();
+    for (const key of Object.keys(defaults)) {
+      const row=body.insertRow();
+      const input=row.insertCell().appendChild(el.ownerDocument.createElement('input'));
+      input.type='text';
+      input.spellcheck=false;
+      input.placeholder='已停用';
+      input.setAttribute('aria-label','替换为 '+key+' 的输入符号');
+      input.value=cfg.aliases[key];
+      input.addEventListener('input',()=>{
+        cfg.aliases[key]=input.value;
+        plugin.save();
+      });
+      inputs.set(key,input);
+      const target=row.appendChild(el.ownerDocument.createElement('th'));
+      target.scope='row';
+      target.textContent=key;
+    }
+    el.appendChild(scroll);
   }
 }
 module.exports=class SyntaxAliases extends Plugin {
